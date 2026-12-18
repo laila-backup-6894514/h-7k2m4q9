@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سوق المحاصيل — فلاح وتاجر على طول</title>
+<meta name="description" content="الفلاح ينشر محصوله بالسعر اللي هو عايزه، والتاجر يدور ويشوف أسعار السوق ويتصل على طول.">
+<meta name="theme-color" content="#1e6b3c">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">🌾</span>
+    <div class="brand-text">
+      <h1>سوق المحاصيل</h1>
+      <p class="sub">محصولك بالسعر اللي انت عايزه</p>
+    </div>
+    <button id="btn-publish" class="publish" type="button">＋ انشر</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= السوق ================= -->
+  <section id="view-market" class="view">
+    <div class="searchbar">
+      <input id="q" type="search" inputmode="search" autocomplete="off"
+             placeholder="دور على محصول… قمح، طماطم، بطاطس" aria-label="دور على محصول">
+      <button id="refresh" class="icon-btn" type="button" title="تحديث" aria-label="تحديث">↻</button>
+    </div>
+
+    <div class="filters">
+      <select id="gov" aria-label="المحافظة"><option value="">كل المحافظات</option></select>
+      <select id="sort" aria-label="الترتيب">
+        <option value="new">الأحدث</option>
+        <option value="cheap">الأرخص للكيلو</option>
+        <option value="expensive">الأغلى للكيلو</option>
+      </select>
+    </div>
+
+    <div id="chips" class="chips" aria-label="محاصيل سريعة"></div>
+    <p id="market-count" class="count"></p>
+    <div id="market-state" class="state" hidden></div>
+    <div id="posts" class="posts"></div>
+  </section>
+
+  <!-- ================= طلبات التجار ================= -->
+  <section id="view-wants" class="view" hidden>
+    <h2 class="screen-title">طلبات التجار</h2>
+    <p class="hint">تاجر بيدور على محصول؟ ينشر طلبه هنا، والفلاح يتصل بيه.</p>
+    <div class="searchbar">
+      <input id="q-wants" type="search" inputmode="search" autocomplete="off"
+             placeholder="دور في الطلبات…" aria-label="دور في الطلبات">
+    </div>
+    <div class="filters">
+      <select id="gov-wants" aria-label="المحافظة"><option value="">كل المحافظات</option></select>
+    </div>
+    <p id="wants-count" class="count"></p>
+    <div id="wants-state" class="state" hidden></div>
+    <div id="wants" class="posts"></div>
+  </section>
+
+  <!-- ================= الأسعار ================= -->
+  <section id="view-prices" class="view" hidden>
+    <h2 class="screen-title">أسعار السوق</h2>
+    <p class="hint">متوسط سعر الكيلو من البيوع اللي اتسجلت على الموقع في آخر ٣٠ يوم، ومقارنة بالـ٣٠ يوم اللي قبلهم.</p>
+    <div id="prices-state" class="state" hidden></div>
+    <div id="price-cards" class="posts"></div>
+    <h3 class="sub-title" id="deals-title" hidden>آخر البيوع</h3>
+    <div id="deals" class="posts"></div>
+  </section>
+
+  <!-- ================= إعلاني ================= -->
+  <section id="view-mine" class="view" hidden>
+    <h2 class="screen-title">إعلاني</h2>
+    <p class="hint">اللي نشرته من الموبايل ده. تقدر تسجّل البيع بالسعر الحقيقي، أو تمسح الإعلان.</p>
+    <div id="mine-state" class="state" hidden></div>
+    <div id="mine-posts" class="posts"></div>
+  </section>
+
+  <!-- ================= انشر ================= -->
+  <section id="view-post" class="view" hidden>
+    <h2 class="screen-title" id="form-title">انشر محصولك</h2>
+
+    <div class="kind-toggle" role="tablist" aria-label="نوع الإعلان">
+      <button type="button" class="kind on" data-kind="offer" role="tab" aria-selected="true">عرض محصول</button>
+      <button type="button" class="kind" data-kind="want" role="tab" aria-selected="false">طلب شراء</button>
+    </div>
+    <p class="hint" id="form-hint">اكتب اللي عندك وكام، والتاجر هيتصل بيك على الرقم اللي هتكتبه.</p>
+
+    <form id="post-form" novalidate>
+      <label class="field">
+        <span>اسمك</span>
+        <input name="farmer_name" type="text" maxlength="60" required
+               placeholder="مثال: أحمد عبد الله" autocomplete="name">
+        <em class="err" data-for="farmer_name"></em>
+      </label>
+
+      <label class="field">
+        <span>رقم الموبايل</span>
+        <input name="phone" type="tel" inputmode="numeric" maxlength="11" required
+               placeholder="01xxxxxxxxx" autocomplete="tel" dir="ltr">
+        <em class="err" data-for="phone"></em>
+      </label>
+
+      <label class="field">
+        <span>المحصول</span>
+        <input name="crop" type="text" maxlength="60" required list="crop-list"
+               placeholder="مثال: قمح">
+        <datalist id="crop-list">
+          <option value="قمح"></option><option value="أرز"></option><option value="ذرة"></option>
+          <option value="قطن"></option><option value="بطاطس"></option><option value="طماطم"></option>
+          <option value="بصل"></option><option value="فول"></option><option value="برسيم"></option>
+          <option value="شعير"></option><option value="بنجر"></option><option value="مانجو"></option>
+          <option value="برتقال"></option><option value="عنب"></option><option value="ليمون"></option>
+        </datalist>
+        <em class="err" data-for="crop"></em>
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span>الكمية</span>
+          <input name="quantity" type="number" inputmode="decimal" min="0.1" step="any" required
+                 placeholder="مثال: 10">
+          <em class="err" data-for="quantity"></em>
+        </label>
+        <label class="field">
+          <span>الوحدة</span>
+          <select name="unit" required>
+            <option value="قنطار" selected>قنطار</option>
+            <option value="كيلو">كيلو</option>
+            <option value="طن">طن</option>
+            <option value="شيكارة">شيكارة</option>
+            <option value="كرتونة">كرتونة</option>
+          </select>
+          <em class="err" data-for="unit"></em>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>السعر للوحدة <small>(بالجنيه، لو حابب)</small></span>
+        <input name="price" type="number" inputmode="decimal" min="0" step="any"
+               placeholder="مثال: 900">
+        <em class="err" data-for="price"></em>
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span>المحافظة</span>
+          <select name="governorate"><option value="">اختار</option></select>
+          <em class="err" data-for="governorate"></em>
+        </label>
+        <label class="field">
+          <span>المركز / القرية</span>
+          <input name="place" type="text" maxlength="60" placeholder="مثال: قويسنا">
+          <em class="err" data-for="place"></em>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>كلام زيادة <small>(لو حابب)</small></span>
+        <textarea name="notes" rows="3" maxlength="300"
+                  placeholder="مثال: المحصول في الجرن، والتحميل على المشتري"></textarea>
+        <em class="err" data-for="notes"></em>
+      </label>
+
+      <button id="publish" class="btn big" type="submit">انشر</button>
+      <em id="form-err" class="form-err" hidden></em>
+    </form>
+  </section>
+
+</main>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-view="market" role="tab" aria-selected="true">
+    <span class="ic">🛒</span><span>السوق</span>
+  </button>
+  <button class="tab" data-view="wants" role="tab" aria-selected="false">
+    <span class="ic">🤝</span><span>طلبات</span>
+  </button>
+  <button class="tab" data-view="prices" role="tab" aria-selected="false">
+    <span class="ic">📈</span><span>الأسعار</span>
+  </button>
+  <button class="tab" data-view="mine" role="tab" aria-selected="false">
+    <span class="ic">👤</span><span>إعلاني</span>
+  </button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="config.js"></script>
+<script src="logic.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

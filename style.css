@@ -1,0 +1,145 @@
+:root{
+  --green:#1e6b3c;
+  --green-dark:#15522d;
+  --green-soft:#e7f3ea;
+  --amber:#c47f0a;
+  --ink:#16211a;
+  --muted:#5f6b63;
+  --line:#dde5df;
+  --bg:#f6f8f6;
+  --card:#ffffff;
+  --danger:#a3261c;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  background:var(--bg);color:var(--ink);
+  font-size:17px;line-height:1.6;
+  padding-bottom:88px;
+}
+h1,h2,p{margin:0}
+button{font-family:inherit;font-size:inherit}
+
+/* ---------- header ---------- */
+.top{
+  background:linear-gradient(180deg,var(--green),var(--green-dark));
+  color:#fff;padding:16px 16px 18px;
+  border-radius:0 0 22px 22px;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{font-size:30px;line-height:1}
+.top h1{font-size:22px;font-weight:800;letter-spacing:0}
+.sub{font-size:13px;opacity:.9;margin-top:2px}
+
+/* ---------- layout ---------- */
+main{max-width:640px;margin:0 auto;padding:14px 14px 10px}
+.view{animation:fade .15s ease}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+.screen-title{font-size:20px;font-weight:800;margin:4px 0 6px}
+.hint{color:var(--muted);font-size:14px;margin-bottom:14px}
+
+/* ---------- search ---------- */
+.searchbar{display:flex;gap:8px;margin-bottom:10px}
+.searchbar input{
+  flex:1;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;
+  background:#fff;font-size:16px;
+}
+.searchbar input:focus{outline:none;border-color:var(--green)}
+.icon-btn{
+  width:50px;border:1.5px solid var(--line);background:#fff;border-radius:14px;
+  font-size:20px;color:var(--green);cursor:pointer;
+}
+.icon-btn:active{background:var(--green-soft)}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);
+  background:#fff;color:var(--ink);font-size:15px;cursor:pointer;white-space:nowrap;
+}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+
+.count{color:var(--muted);font-size:13px;margin:2px 2px 10px}
+
+/* ---------- cards ---------- */
+.posts{display:grid;gap:12px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.04);
+}
+.card.sold{opacity:.6}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.crop{font-size:19px;font-weight:800}
+.qty{font-size:15px;color:var(--muted);margin-top:2px}
+.price{font-size:17px;font-weight:800;color:var(--green);white-space:nowrap;text-align:left}
+.price small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:14px;color:var(--muted)}
+.notes{margin-top:8px;font-size:14px;color:var(--ink);background:#fbfbf7;border-radius:10px;padding:8px 10px}
+.badge-sold{display:inline-block;background:#f1ece2;color:#8a6b2f;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.actions{display:flex;gap:8px;margin-top:12px}
+.btn{
+  border:none;border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
+}
+.btn.call{flex:1;background:var(--green);color:#fff}
+.btn.wa{flex:1;background:#e8f7ee;color:#128c4a;border:1.5px solid #bfe6cf}
+.btn.small{padding:9px 12px;font-size:14px;flex:0 0 auto}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.danger{background:#fff;border:1.5px solid #eccbc7;color:var(--danger)}
+.btn:active{transform:scale(.99)}
+.btn.big{width:100%;background:var(--green);color:#fff;font-size:18px;padding:16px;margin-top:6px}
+.btn[disabled]{opacity:.6}
+
+/* ---------- states ---------- */
+.state{
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+  padding:22px 16px;text-align:center;color:var(--muted);font-size:15px;
+}
+.state .big-ic{font-size:30px;display:block;margin-bottom:6px}
+.state.err{border-color:#eccbc7;background:#fdf6f5;color:#7a2b23}
+
+/* ---------- form ---------- */
+form{display:grid;gap:14px}
+.field{display:block}
+.field>span{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.field>span small{font-weight:400;color:var(--muted)}
+.field input,.field select,.field textarea{
+  width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:13px;
+  background:#fff;font-size:16px;font-family:inherit;color:var(--ink);
+}
+.field textarea{resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green)}
+.field input:invalid:not(:placeholder-shown){border-color:#e3b4ae}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{display:block;color:var(--danger);font-size:13px;font-style:normal;margin-top:4px;min-height:0}
+.form-err{display:block;color:var(--danger);font-size:14px;font-style:normal;text-align:center}
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:fixed;inset-inline:0;bottom:0;display:flex;background:#fff;
+  border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  z-index:20;max-width:640px;margin:0 auto;
+}
+.tab{
+  flex:1;background:none;border:none;padding:8px 4px;border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  color:var(--muted);font-size:13px;cursor:pointer;
+}
+.tab .ic{font-size:19px;line-height:1}
+.tab.active{color:var(--green);font-weight:800;background:var(--green-soft)}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;bottom:96px;inset-inline:16px;max-width:600px;margin:0 auto;
+  background:#16211a;color:#fff;padding:12px 16px;border-radius:12px;
+  font-size:15px;text-align:center;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.2);
+}
+.toast.ok{background:var(--green-dark)}
+.toast.bad{background:var(--danger)}
+
+@media (prefers-color-scheme:dark){
+  /* keep it light on purpose: cheap phones in the sun read better on white */
+}
